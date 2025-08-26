@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Trapiella_ACT2_U1.ViewModels"
+             x:Class="Trapiella_ACT2_U1.MainPage">
+
+    <ContentPage.BindingContext>
+        <vm:ProfileViewModel/>
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,10"
+            Spacing="25">
+
+            <Image
+                Source="image.png"
+                HeightRequest="45"
+                Aspect="AspectFit"/>
+
+
+            <VerticalStackLayout Spacing="7">
+
+                <Label
+                    Text="Nombre"
+                    FontSize="16"
+                    />
+
+                <Entry Text="{Binding Nombre, Mode=TwoWay}" />
+
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="7">
+
+                <Label
+                    Text="Edad"
+                    FontSize="16"
+                    />
+
+                <Entry Text="{Binding Edad, Mode=TwoWay}" />
+
+            </VerticalStackLayout>
+
+
+            <VerticalStackLayout Spacing="7">
+
+                <Label
+                    Text="Descripción"
+                    FontSize="16"/>
+
+                <Editor Text="{Binding Descripcion, Mode=TwoWay}"/>
+
+            </VerticalStackLayout>
+
+            <Button
+                Text="Guardar"
+                Command="{Binding Guardar}" 
+                />
+
+            <Label
+                Text = "{Binding Error}"
+                TextColor = "Red"
+                />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
